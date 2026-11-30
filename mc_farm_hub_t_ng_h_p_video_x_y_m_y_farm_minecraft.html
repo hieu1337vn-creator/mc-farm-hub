@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MC Farm Hub - Tổng Hợp Video Xây Máy Farm Minecraft</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#0b0e14',
+                        cardbg: '#131822',
+                        cardhover: '#1a2130',
+                        emeraldmc: '#10b981',
+                        emeraldglow: '#34d399',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0e14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #242d3d;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+
+        /* Subtle Minecraft grid background */
+        .mc-grid-bg {
+            background-image:
+                linear-gradient(to right, rgba(16, 185, 129, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* Smooth modal animation */
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.97) translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .modal-animate {
+            animation: fadeInScale 0.18s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-gray-100 font-sans min-h-screen flex flex-col mc-grid-bg selection:bg-emerald-500/30 selection:text-emerald-200">
+
+    <!-- ===================================================================== -->
+    <!-- TOP NAVIGATION BAR                                                    -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-gray-800/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="resetAllFilters()">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-950/60 border border-emerald-400/30">
+                    <i class="fa-solid fa-cube text-white text-lg"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-extrabold text-lg sm:text-xl tracking-tight text-white">MC Farm <span class="text-emerald-400">Hub</span></span>
+                        <span class="hidden sm:inline-block text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">1.21+ Ready</span>
+                    </div>
+                    <p class="text-[11px] text-emerald-400/90 font-mono tracking-wide">make by:_SaKi_</p>
+                </div>
+            </div>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="btn-saved-filter" onclick="toggleSavedFilter()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-cardbg hover:bg-cardhover text-gray-200 border border-gray-800 flex items-center gap-2 transition">
+                    <i class="fa-solid fa-bookmark text-amber-400"></i>
+                    <span>Đã lưu</span>
+                    <span id="saved-count-badge" class="px-1.5 py-0.5 text-[11px] font-mono rounded-md bg-amber-500/15 text-amber-300">0</span>
+                </button>
+
+                <button onclick="openAddFarmModal()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-gray-950 shadow-md shadow-emerald-950/50 flex items-center gap-2 transition">
+                    <i class="fa-solid fa-plus"></i>
+                    <span class="hidden xs:inline sm:inline">Đóng góp máy farm</span>
+                    <span class="sm:hidden">Thêm</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- HERO & SEARCH SECTION                                                 -->
+    <!-- ===================================================================== -->
+    <section class="border-b border-gray-800/70 bg-gradient-to-b from-emerald-950/20 via-transparent to-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-medium">
+                        <i class="fa-solid fa-play-circle"></i>
+                        <span>Xem video trực tiếp ngay trong web • Có mốc thời gian & Checklist</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+                        Kho Máy Farm <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">Minecraft</span> Chuẩn Xác & Dễ Xây
+                    </h1>
+                    <p class="text-sm sm:text-base text-gray-400 max-w-2xl">
+                        Tổng hợp các thiết kế máy farm hiệu quả cho cả <strong class="text-gray-200">Java</strong> và <strong class="text-gray-200">Bedrock</strong>. Bấm vào bất kỳ máy farm nào để xem video hướng dẫn, tua nhanh từng bước và tick checklist nguyên liệu.
+                    </p>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="lg:col-span-5 grid grid-cols-3 gap-3">
+                    <div class="bg-cardbg/90 border border-gray-800 rounded-2xl p-4 text-center">
+                        <div id="stat-total-farms" class="text-2xl sm:text-3xl font-extrabold font-mono text-emerald-400">12</div>
+                        <div class="text-xs text-gray-400 mt-1">Mẫu máy farm</div>
+                    </div>
+                    <div class="bg-cardbg/90 border border-gray-800 rounded-2xl p-4 text-center">
+                        <div id="stat-total-materials" class="text-2xl sm:text-3xl font-extrabold font-mono text-sky-400">0</div>
+                        <div class="text-xs text-gray-400 mt-1">Món đã gom</div>
+                    </div>
+                    <div class="bg-cardbg/90 border border-gray-800 rounded-2xl p-4 text-center">
+                        <div id="stat-saved-farms" class="text-2xl sm:text-3xl font-extrabold font-mono text-amber-400">0</div>
+                        <div class="text-xs text-gray-400 mt-1">Yêu thích</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                <div class="relative flex-1">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    <input
+                        id="search-input"
+                        type="text"
+                        oninput="handleSearch(this.value)"
+                        placeholder="Tìm theo tên máy farm, nguyên liệu, phiên bản hoặc người tạo (VD: Sắt, XP, Mía, Creeper...)"
+                        class="w-full pl-11 pr-10 py-3 rounded-xl bg-cardbg border border-gray-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm text-white placeholder-gray-500 transition"
+                    >
+                    <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white p-1">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <span class="text-gray-500 hidden sm:inline">Gợi ý:</span>
+                    <button onclick="quickSearch('Sắt')" class="px-3 py-2 rounded-xl bg-cardbg hover:bg-cardhover border border-gray-800 text-gray-300 transition">Máy farm Sắt</button>
+                    <button onclick="quickSearch('XP')" class="px-3 py-2 rounded-xl bg-cardbg hover:bg-cardhover border border-gray-800 text-gray-300 transition">Farm XP</button>
+                    <button onclick="quickSearch('Mía')" class="px-3 py-2 rounded-xl bg-cardbg hover:bg-cardhover border border-gray-800 text-gray-300 transition">Farm Mía</button>
+                    <button onclick="quickSearch('Creeper')" class="px-3 py-2 rounded-xl bg-cardbg hover:bg-cardhover border border-gray-800 text-gray-300 transition">Thuốc súng</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN CONTENT: FILTERS + AD BANNER + FARMS GRID                        -->
+    <!-- ===================================================================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Filter Controls -->
+        <div class="bg-cardbg/80 border border-gray-800/90 rounded-2xl p-4 space-y-4">
+            <!-- Category Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1">
+                <button data-cat="all" onclick="setCategory('all')" class="cat-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 text-gray-950 whitespace-nowrap transition">Tất cả</button>
+                <button data-cat="resource" onclick="setCategory('resource')" class="cat-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-obsidian/70 hover:bg-cardhover text-gray-300 border border-gray-800 whitespace-nowrap transition">Tài nguyên & Sắt</button>
+                <button data-cat="xp" onclick="setCategory('xp')" class="cat-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-obsidian/70 hover:bg-cardhover text-gray-300 border border-gray-800 whitespace-nowrap transition">Farm XP</button>
+                <button data-cat="crop" onclick="setCategory('crop')" class="cat-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-obsidian/70 hover:bg-cardhover text-gray-300 border border-gray-800 whitespace-nowrap transition">Nông trại & Chăn nuôi</button>
+                <button data-cat="mob" onclick="setCategory('mob')" class="cat-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-obsidian/70 hover:bg-cardhover text-gray-300 border border-gray-800 whitespace-nowrap transition">Quái vật & Raid</button>
+                <button data-cat="nether" onclick="setCategory('nether')" class="cat-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-obsidian/70 hover:bg-cardhover text-gray-300 border border-gray-800 whitespace-nowrap transition">Nether & End</button>
+                <button data-cat="redstone" onclick="setCategory('redstone')" class="cat-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-obsidian/70 hover:bg-cardhover text-gray-300 border border-gray-800 whitespace-nowrap transition">Redstone & Lò nung</button>
+            </div>
+
+            <!-- Secondary Filters: Difficulty & Edition -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-gray-800/70">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs text-gray-400 mr-1">Độ khó:</span>
+                    <button data-diff="all" onclick="setDifficulty('all')" class="diff-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-800 text-white">Mọi mức</button>
+                    <button data-diff="easy" onclick="setDifficulty('easy')" class="diff-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-obsidian text-emerald-400 border border-gray-800 hover:border-emerald-500/40">Dễ</button>
+                    <button data-diff="medium" onclick="setDifficulty('medium')" class="diff-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-obsidian text-amber-400 border border-gray-800 hover:border-amber-500/40">Trung bình</button>
+                    <button data-diff="hard" onclick="setDifficulty('hard')" class="diff-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-obsidian text-rose-400 border border-gray-800 hover:border-rose-500/40">Nâng cao</button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs text-gray-400 mr-1">Phiên bản:</span>
+                    <button data-ed="all" onclick="setEdition('all')" class="ed-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-800 text-white">Tất cả</button>
+                    <button data-ed="both" onclick="setEdition('both')" class="ed-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-obsidian text-emerald-300 border border-gray-800">Java & Bedrock</button>
+                    <button data-ed="java" onclick="setEdition('java')" class="ed-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-obsidian text-orange-300 border border-gray-800">Java</button>
+                    <button data-ed="bedrock" onclick="setEdition('bedrock')" class="ed-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-obsidian text-sky-300 border border-gray-800">Bedrock</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inline Banner Ad Slot #1 -->
+        <div id="inline-banner-ad" class="bg-gradient-to-r from-cardbg via-[#161e2e] to-cardbg border border-dashed border-gray-700/90 rounded-2xl p-3.5 sm:px-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="px-2 py-0.5 text-[10px] font-mono uppercase rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">Quảng cáo</span>
+                <p class="text-xs sm:text-sm text-gray-300">
+                    <strong class="text-white">Vị trí Banner Tài Trợ #1:</strong> Bạn có thể gắn mã Google AdSense hoặc banner server / shop Minecraft tại đây.
+                </p>
+            </div>
+            <span class="text-[11px] font-mono text-gray-500">728×90 / Responsive Slot</span>
+        </div>
+
+        <!-- Results Header -->
+        <div class="flex items-center justify-between text-xs sm:text-sm text-gray-400">
+            <div id="results-count">Đang hiển thị máy farm...</div>
+            <button onclick="resetAllFilters()" class="text-emerald-400 hover:text-emerald-300 font-medium flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-rotate-left"></i>
+                <span>Đặt lại bộ lọc</span>
+            </button>
+        </div>
+
+        <!-- Farm Cards Grid -->
+        <div id="farms-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden text-center py-16 px-4 bg-cardbg/60 border border-gray-800 rounded-2xl space-y-3">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-gray-800/80 flex items-center justify-center text-gray-400 text-2xl">
+                <i class="fa-solid fa-box-open"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">Không tìm thấy máy farm phù hợp</h3>
+            <p class="text-sm text-gray-400 max-w-md mx-auto">Thử đổi từ khóa tìm kiếm khác hoặc bấm nút đặt lại bộ lọc để xem toàn bộ danh sách máy farm.</p>
+            <button onclick="resetAllFilters()" class="mt-2 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-semibold text-sm transition">Xem tất cả máy farm</button>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER                                                                -->
+    <!-- ===================================================================== -->
+    <footer class="border-t border-gray-800/90 bg-obsidian/90 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-400">
+            <div>
+                <span class="font-bold text-gray-200">MC Farm Hub</span> — Tổng hợp video & hướng dẫn xây máy farm Minecraft.
+            </div>
+            <div class="font-mono text-emerald-400">make by:_SaKi_</div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- DETAIL & VIDEO MODAL                                                  -->
+    <!-- ===================================================================== -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm p-2 sm:p-6 overflow-y-auto" onclick="handleModalBackdropClick(event)">
+        <div class="max-w-5xl mx-auto my-auto bg-cardbg border border-gray-800 rounded-2xl overflow-hidden shadow-2xl modal-animate">
+            <!-- Modal Top Bar -->
+            <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 bg-obsidian/80 border-b border-gray-800">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span id="modal-category-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">Danh mục</span>
+                    <h2 id="modal-title" class="text-base sm:text-xl font-bold text-white truncate">Tên máy farm</h2>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="modal-bookmark-btn" onclick="toggleBookmark(state.activeModalFarmId)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-cardbg hover:bg-cardhover text-gray-200 border border-gray-700 flex items-center gap-1.5 transition">
+                        <i class="fa-regular fa-bookmark"></i>
+                        <span>Lưu</span>
+                    </button>
+                    <button onclick="minimizeToMiniPlayer()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 flex items-center gap-1.5 transition" title="Thu nhỏ video ra góc màn hình">
+                        <i class="fa-solid fa-down-left-and-up-right-to-center"></i>
+                        <span class="hidden sm:inline">Mini-player</span>
+                    </button>
+                    <button onclick="closeDetailModal()" class="w-8 h-8 rounded-xl bg-gray-800 hover:bg-rose-500/20 hover:text-rose-300 text-gray-300 flex items-center justify-center transition" aria-label="Đóng">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-4 sm:p-6 space-y-6">
+                <!-- Video Player 16:9 -->
+                <div class="space-y-2.5">
+                    <div id="modal-video-container" class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-gray-800"></div>
+
+                    <!-- Chapters / Timestamps -->
+                    <div id="modal-chapters-bar" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+                </div>
+
+                <!-- Metadata Strip -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                    <div class="bg-obsidian/70 border border-gray-800 rounded-xl p-3">
+                        <div class="text-gray-400">Hiệu suất ước tính</div>
+                        <div id="modal-rate" class="font-semibold text-emerald-400 mt-0.5">—</div>
+                    </div>
+                    <div class="bg-obsidian/70 border border-gray-800 rounded-xl p-3">
+                        <div class="text-gray-400">Phiên bản</div>
+                        <div id="modal-version" class="font-semibold text-white mt-0.5">—</div>
+                    </div>
+                    <div class="bg-obsidian/70 border border-gray-800 rounded-xl p-3">
+                        <div class="text-gray-400">Độ khó & Bản</div>
+                        <div id="modal-meta-tags" class="font-semibold text-sky-300 mt-0.5">—</div>
+                    </div>
+                    <div class="bg-obsidian/70 border border-gray-800 rounded-xl p-3">
+                        <div class="text-gray-400">Nguồn hướng dẫn</div>
+                        <div id="modal-author" class="font-semibold text-amber-300 mt-0.5">—</div>
+                    </div>
+                </div>
+
+                <p id="modal-summary" class="text-sm text-gray-300 leading-relaxed"></p>
+
+                <!-- Checklist & Tips Two Columns -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Checklist Materials -->
+                    <div class="lg:col-span-7 bg-obsidian/60 border border-gray-800 rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
+                                    <i class="fa-solid fa-list-check text-emerald-400"></i>
+                                    <span>Checklist Nguyên Liệu</span>
+                                </h3>
+                                <p id="checklist-progress-text" class="text-xs text-gray-400 mt-0.5">0 / 0 món đã chuẩn bị (0%)</p>
+                            </div>
+                            <button onclick="resetChecklistForActiveFarm()" class="px-2.5 py-1 rounded-lg text-xs bg-gray-800 hover:bg-gray-700 text-gray-300 transition">Bỏ chọn hết</button>
+                        </div>
+
+                        <div class="w-full h-2 rounded-full bg-gray-800 overflow-hidden">
+                            <div id="checklist-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+                        </div>
+
+                        <div id="modal-materials-list" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+                    </div>
+
+                    <!-- Pro Tips & Specs -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="bg-obsidian/60 border border-gray-800 rounded-2xl p-4 space-y-2.5">
+                            <h3 class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
+                                <i class="fa-solid fa-lightbulb text-amber-400"></i>
+                                <span>Mẹo Xây Chuẩn Xác</span>
+                            </h3>
+                            <ul id="modal-tips-list" class="space-y-2 text-xs sm:text-sm text-gray-300 list-disc pl-5"></ul>
+                        </div>
+
+                        <div class="bg-obsidian/60 border border-gray-800 rounded-2xl p-4 space-y-1.5">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400">Thông số kỹ thuật</h4>
+                            <p id="modal-specs" class="text-xs sm:text-sm text-emerald-300 font-mono"></p>
+                        </div>
+
+                        <!-- Ad Slot #3 inside modal -->
+                        <div class="bg-gradient-to-r from-amber-500/10 to-emerald-500/10 border border-dashed border-amber-500/30 rounded-2xl p-3.5 text-xs text-gray-300">
+                            <span class="font-mono uppercase text-[10px] text-amber-300 block mb-1">Tài trợ / Quảng cáo #3</span>
+                            Đặt banner hoặc link giới thiệu resource pack, texture, server sinh tồn tại đây.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MINI PLAYER (FLOATING BOTTOM-RIGHT)                                   -->
+    <!-- ===================================================================== -->
+    <div id="mini-player" class="fixed bottom-4 right-4 z-50 hidden w-80 sm:w-96 bg-cardbg border border-emerald-500/40 rounded-2xl shadow-2xl overflow-hidden modal-animate">
+        <div class="flex items-center justify-between px-3 py-2 bg-obsidian/95 border-b border-gray-800 gap-2">
+            <div class="flex items-center gap-2 min-w-0 cursor-pointer" onclick="restoreFromMiniPlayer()">
+                <i class="fa-solid fa-up-right-from-square text-emerald-400 text-xs"></i>
+                <span id="mini-player-title" class="text-xs font-semibold text-white truncate">Đang phát...</span>
+            </div>
+            <button onclick="closeMiniPlayer()" class="text-gray-400 hover:text-rose-400 p-1 transition" title="Tắt mini-player">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div id="mini-player-video" class="aspect-video w-full bg-black"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ADD CUSTOM FARM MODAL                                                 -->
+    <!-- ===================================================================== -->
+    <div id="add-farm-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto" onclick="handleAddModalBackdropClick(event)">
+        <div class="max-w-2xl mx-auto my-auto bg-cardbg border border-gray-800 rounded-2xl overflow-hidden shadow-2xl modal-animate">
+            <div class="flex items-center justify-between px-5 py-4 bg-obsidian/80 border-b border-gray-800">
+                <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-circle-plus text-emerald-400"></i>
+                    <span>Đóng góp máy farm mới</span>
+                </h3>
+                <button onclick="closeAddFarmModal()" class="w-8 h-8 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form onsubmit="submitNewFarm(event)" class="p-5 space-y-4 text-sm">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Tên máy farm *</label>
+                    <input id="new-farm-title" type="text" required placeholder="VD: Máy Farm Tre Tự Động 1.21" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-gray-800 focus:border-emerald-500 outline-none text-white">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Danh mục</label>
+                        <select id="new-farm-category" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-gray-800 focus:border-emerald-500 outline-none text-white">
+                            <option value="resource">Tài nguyên & Sắt</option>
+                            <option value="xp">Farm XP</option>
+                            <option value="crop">Nông trại & Chăn nuôi</option>
+                            <option value="mob">Quái vật & Raid</option>
+                            <option value="nether">Nether & End</option>
+                            <option value="redstone">Redstone & Lò nung</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Độ khó</label>
+                        <select id="new-farm-difficulty" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-gray-800 focus:border-emerald-500 outline-none text-white">
+                            <option value="easy">Dễ</option>
+                            <option value="medium">Trung bình</option>
+                            <option value="hard">Nâng cao</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Phiên bản</label>
+                        <select id="new-farm-edition" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-gray-800 focus:border-emerald-500 outline-none text-white">
+                            <option value="both">Java & Bedrock</option>
+                            <option value="java">Java</option>
+                            <option value="bedrock">Bedrock</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Link YouTube hướng dẫn *</label>
+                        <input id="new-farm-youtube" type="text" required placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-gray-800 focus:border-emerald-500 outline-none text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Hiệu suất / Sản lượng</label>
+                        <input id="new-farm-rate" type="text" placeholder="VD: 500+ Tre / giờ" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-gray-800 focus:border-emerald-500 outline-none text-white">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Phiên bản MC</label>
+                        <input id="new-farm-version" type="text" value="1.21+" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-gray-800 focus:border-emerald-500 outline-none text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Người tạo / Kênh</label>
+                        <input id="new-farm-author" type="text" placeholder="_SaKi_" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-gray-800 focus:border-emerald-500 outline-none text-white">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Mô tả ngắn</label>
+                    <textarea id="new-farm-summary" rows="2" placeholder="Mô tả ngắn gọn cách hoạt động hoặc ưu điểm của máy farm..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-gray-800 focus:border-emerald-500 outline-none text-white"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Nguyên liệu (mỗi dòng 1 món)</label>
+                    <textarea id="new-farm-materials" rows="3" placeholder="64x Block xây dựng&#10;4x Phễu (Hopper)&#10;2x Rương" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-gray-800 focus:border-emerald-500 outline-none text-white"></textarea>
+                </div>
+
+                <div id="add-farm-error" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2"></div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeAddFarmModal()" class="px-4 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 font-medium">Hủy</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-bold">Lưu máy farm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2.5 rounded-xl bg-gray-900 border border-emerald-500/40 text-xs sm:text-sm font-medium text-white shadow-xl flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-message">Đã cập nhật</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. DEFAULT MINECRAFT FARMS DATA (Verified YouTube IDs)
+        const DEFAULT_FARMS = [
+            {
+                id: 'iron-golem-farm',
+                title: 'Máy Farm Sắt Siêu Dễ Đầu Game (Iron Farm)',
+                category: 'resource',
+                difficulty: 'easy',
+                edition: 'both',
+                version: '1.20 - 1.21+',
+                rate: '300 - 450+ Sắt / giờ',
+                author: 'Voltrox',
+                theme: 'iron',
+                youtubeId: 'G6o_B7MtnSI',
+                chapters: [
+                    { time: 0, label: '0:00 Giới thiệu máy farm sắt' },
+                    { time: 12, label: '0:12 Đặt giường & bàn nghề' },
+                    { time: 28, label: '0:28 Bẫy Zombie / Dân làng' },
+                    { time: 42, label: '0:42 Hồ dung nham & Rương thu' }
+                ],
+                summary: 'Cung cấp nguồn sắt dồi dào cho đe, xô, phễu, giáp và công cụ từ sớm mà không cần đào hang tìm quặng mất thời gian.',
+                materials: [
+                    '128x Khối xây dựng bất kỳ (Đá cuội / Đất)',
+                    '3x Dân làng (Villager) + 3x Giường ngủ',
+                    '3x Bàn nghề (VD: Thùng ủ bia / Bàn rèn)',
+                    '1x Zombie (hoặc thuyền nhốt mob)',
+                    '2x Phễu (Hopper) & 2x Rương lớn',
+                    '1x Xô Dung Nham (Lava) & 2x Biển báo (Sign)'
+                ],
+                tips: [
+                    'Đảm bảo khu vực xây cách làng tự nhiên hoặc các điểm có giường/bàn nghề khác ít nhất 100 block.',
+                    'Che chắn tầm nhìn giữa dân làng và Zombie theo chu kỳ để dân làng có thể ngủ và làm việc.',
+                    'Không đặt thêm cửa hoặc giường thừa gần khu vực spawn của Iron Golem.'
+                ],
+                specs: 'Vị trí: Mặt đất hoặc trên cao • Hoạt động liên tục khi đứng gần.'
+            },
+            {
+                id: 'enderman-xp-farm',
+                title: 'Máy Farm XP Enderman 1 Hit (The End)',
+                category: 'xp',
+                difficulty: 'easy',
+                edition: 'both',
+                version: '1.20 - 1.21+',
+                rate: '30 -> 50 Level XP trong vài phút',
+                author: 'ReytGood',
+                theme: 'end',
+                youtubeId: 'JmGzGZkclY8',
+                chapters: [
+                    { time: 0, label: '0:00 Tổng quan farm XP End' },
+                    { time: 55, label: '0:55 Xây cầu ra đảo xa' },
+                    { time: 135, label: '2:15 Xây buồng Endermite & bẫy' },
+                    { time: 215, label: '3:35 Đánh 1 hit & gom XP / Ngọc' }
+                ],
+                summary: 'Farm điểm kinh nghiệm nhanh bậc nhất sau khi hạ Ender Dragon, kèm theo vô số Ender Pearl để sửa đồ Mending hoặc di chuyển.',
+                materials: [
+                    '256x Phiến đá (Slab) chống spawn quái',
+                    '1x Bọ Endermite (nhử bằng Ender Pearl)',
+                    '1x Xe mỏ (Minecart) & 1x Đường ray',
+                    '4x Cửa sập (Trapdoor) lật mở',
+                    '2x Rương & 2x Phễu thu Ender Pearl',
+                    '1x Kiếm Sharpness V hoặc Sweeping Edge'
+                ],
+                tips: [
+                    'Xây cách đảo chính ít nhất 128 block để Enderman chỉ tập trung xuất hiện trong bẫy của bạn.',
+                    'Đặt tên cho Endermite bằng Name Tag để nó không biến mất khi rời xa khu vực.',
+                    'Dùng Phiến đá ở tầng dưới (bottom slab) để Enderman không spawn nhầm bên ngoài.'
+                ],
+                specs: 'Vị trí: The End (cách đảo rồng ≥ 128 block) • Tốc độ lên cấp cực cao.'
+            },
+            {
+                id: 'villager-crop-farm',
+                title: 'Máy Farm Nông Sản Dân Làng Tự Động (Khoai, Cà Rốt, Lúa)',
+                category: 'crop',
+                difficulty: 'easy',
+                edition: 'both',
+                version: '1.20 - 1.21+',
+                rate: 'Hàng trăm củ/nông sản mỗi chu kỳ',
+                author: 'Eyecraftmc',
+                theme: 'crop',
+                youtubeId: 'fyxyAG1Ojb8',
+                chapters: [
+                    { time: 0, label: '0:00 Cơ chế dân làng ném đồ' },
+                    { time: 95, label: '1:35 Làm ruộng & đặt Composter' },
+                    { time: 260, label: '4:20 Bố trí dân làng thu hoạch' },
+                    { time: 430, label: '7:10 Xe mỏ phễu hút đồ vào rương' }
+                ],
+                summary: 'Tận dụng cơ chế dân làng tự thu hoạch và chia sẻ thức ăn cho nhau, kết hợp xe mỏ phễu thu gom toàn bộ vào rương.',
+                materials: [
+                    '64x Đất trồng (Farmland) & Nước cấp ẩm',
+                    '2x Dân làng nông dân + 2x Bàn Composter',
+                    '1x Dân làng bị nhốt làm người nhận đồ',
+                    '2x Đường ray thường + 2x Powered Rail',
+                    '1x Xe mỏ phễu (Minecart with Hopper) & Rương',
+                    'Cà rốt / Khoai tây / Củ cải đường giống ban đầu'
+                ],
+                tips: [
+                    'Không dùng hạt giống Lúa mì (Wheat Seeds) nếu muốn thu hoạch ổn định vì túi đồ dân làng dễ đầy hạt giống.',
+                    'Dọn sạch túi đồ của dân làng nông dân trước khi thả vào ruộng.',
+                    'Đặt khối sáng phía trên ruộng để cây trồng phát triển cả ban đêm.'
+                ],
+                specs: 'Tự động hóa cao • Phù hợp nuôi dân làng và làm thức ăn.'
+            },
+            {
+                id: 'auto-sugarcane-farm',
+                title: 'Máy Farm Mía Tự Động Observer + Piston',
+                category: 'crop',
+                difficulty: 'easy',
+                edition: 'both',
+                version: '1.20 - 1.21+',
+                rate: 'Mía thu hoạch tự động liên tục',
+                author: 'JWhisp',
+                theme: 'cane',
+                youtubeId: 'qEE405lduWw',
+                chapters: [
+                    { time: 0, label: '0:00 Giới thiệu máy farm mía' },
+                    { time: 65, label: '1:05 Đặt đất, nước & trồng mía' },
+                    { time: 150, label: '2:30 Lắp Observer & Piston đẩy' },
+                    { time: 235, label: '3:55 Hệ thống phễu & rương thu đồ' }
+                ],
+                summary: 'Cung cấp mía làm giấy chế tạo tên lửa pháo hoa bay Elytra, làm kệ sách và chế đường cực kỳ tiện lợi.',
+                materials: [
+                    '16x Cát hoặc Khối bùn (Mud Block)',
+                    '16x Mía (Sugar Cane) & Nước cấp ẩm',
+                    '16x Piston thường & 16x Khối quan sát (Observer)',
+                    '16x Bột đá đỏ (Redstone Dust)',
+                    '8x Phễu (Hopper) & 4x Rương',
+                    '32x Kính chắn vật phẩm văng ra ngoài'
+                ],
+                tips: [
+                    'Dùng Khối Bùn (Mud Block) thay cho Cát sẽ giúp Phễu hút vật phẩm xuyên qua khối mà không cần dùng Xe mỏ phễu.',
+                    'Đặt mặt cảm biến của Observer hướng về phía cây mía ở tầng thứ 3 tính từ mặt đất.',
+                    'Che kín mặt trước bằng kính để mía không bị văng ra ngoài khi Piston đẩy.'
+                ],
+                specs: 'Tài nguyên: Giấy, Đường, Pháo hoa • Có thể xếp chồng nhiều tầng.'
+            },
+            {
+                id: 'classic-mob-grinder',
+                title: 'Tháp Farm Quái Vật & XP Trên Không (Mob Farm)',
+                category: 'mob',
+                difficulty: 'easy',
+                edition: 'both',
+                version: '1.20 - 1.21+',
+                rate: '1.800+ Vật phẩm/giờ (Thuốc súng, Xương, Tên)',
+                author: 'BlazedMC',
+                theme: 'mob',
+                youtubeId: 'NY1qwYbUIcM',
+                chapters: [
+                    { time: 0, label: '0:00 Giới thiệu tháp quái vật' },
+                    { time: 65, label: '1:05 Xây khu vực rương & ống rơi' },
+                    { time: 165, label: '2:45 Xây sàn spawn & rãnh nước' },
+                    { time: 255, label: '4:15 Lắp Trapdoor & lợp mái chống sáng' }
+                ],
+                summary: 'Tháp tối cổ điển dễ xây, hoạt động bằng dòng nước đẩy quái rơi xuống khu vực xử lý để gom nguyên liệu và XP.',
+                materials: [
+                    '256x Đá cuội hoặc Block xây dựng bất kỳ (4 Stack)',
+                    '64x Phiến đá (Slab) làm mái chống lọt sáng',
+                    '32x Cửa sập (Trapdoor) bằng gỗ',
+                    '4x Xô Nước (Nguồn nước vô hạn)',
+                    '8x Phễu (Hopper) & 4x Rương (Chest)',
+                    '12x Đuốc (Torch) đặt bên ngoài chống quái spawn',
+                    '20x Thảm (Carpet) chống Nhện kẹt ống (tùy chọn)'
+                ],
+                tips: [
+                    'Bắt buộc xây trên vùng biển sâu (Deep Ocean) ở độ cao Y = 128 để không bị quái dưới hang động chiếm chỗ.',
+                    'Mở toàn bộ cửa sập (Trapdoor) ở hai bên rãnh nước thì quái mới tưởng đó là khối đặc và bước qua.',
+                    'Lót thảm (Carpet) theo khoảng cách 2x2 trên sàn để ngăn Nhện spawn làm kẹt ống rơi.'
+                ],
+                specs: 'Vị trí: Trên biển, Y = 128 • Khoảng cách đứng AFK: Cách sàn spawn 24 block.'
+            },
+            {
+                id: 'nether-gold-xp-farm',
+                title: 'Máy Farm Vàng & XP Siêu Khủng (Gold XP Farm)',
+                category: 'nether',
+                difficulty: 'hard',
+                edition: 'both',
+                version: '1.20 - 1.21+',
+                rate: 'Hàng trăm Vàng/giờ + Max XP',
+                author: 'Voltrox',
+                theme: 'gold',
+                youtubeId: '2FEhd8H_ckI',
+                chapters: [
+                    { time: 0, label: '0:00 Giới thiệu & Hiệu suất' },
+                    { time: 90, label: '1:30 Chuẩn bị nguyên liệu' },
+                    { time: 220, label: '3:40 Xây khung & Sàn spawn' },
+                    { time: 360, label: '6:00 Khu vực gom Piglin & Hút XP' }
+                ],
+                summary: 'Thu về Vàng thỏi, Vàng vụn, Thịt thối và điểm kinh nghiệm lớn để sửa trang bị hoặc ép ngọc chú thuật.',
+                materials: [
+                    '320x Khối xây dựng chống nổ / Đá Nether (5 Stack)',
+                    '64x Cửa sập (Trapdoor) để nhử Piglin rơi hố',
+                    '1x Trứng Rùa (Turtle Egg) làm mồi nhử',
+                    '12x Phễu (Hopper) & 6x Rương lớn',
+                    '4x Xô Dung Nham hoặc Trại giết',
+                    '64x Kính hoặc Phiến đá bảo vệ khu AFK'
+                ],
+                tips: [
+                    'Chỉ xây trong biome Nether Wastes (Vùng đất hoang địa ngục) để chỉ Zombified Piglin xuất hiện.',
+                    'Đặt Trứng Rùa cách trần tối thiểu 2 ô trống phía trên, nếu không Piglin sẽ không giẫm vào trứng.',
+                    'Đứng AFK ở độ cao hợp lý để tối ưu tốc độ spawn quái.'
+                ],
+                specs: 'Vị trí: Nether • Tối ưu cho cả farm Vàng và luyện cấp XP.'
+            },
+            {
+                id: 'cooked-beef-farm',
+                title: 'Máy Farm Bò & Thịt Bít Tết Nướng Tự Động',
+                category: 'crop',
+                difficulty: 'easy',
+                edition: 'both',
+                version: '1.20 - 1.21+',
+                rate: 'Thịt Bò Nướng & Da Bò liên tục',
+                author: 'RealJayden',
+                theme: 'cow',
+                youtubeId: 'zbAFoRrodkg',
+                chapters: [
+                    { time: 0, label: '0:00 Cơ chế tách bò con & bò lớn' },
+                    { time: 50, label: '0:50 Xây buồng & Rương thu đồ' },
+                    { time: 120, label: '2:00 Lắp Dispenser dung nham' },
+                    { time: 185, label: '3:05 Dẫn bò vào & Vận hành' }
+                ],
+                summary: 'Nhỏ gọn, dễ làm. Tự động tách bò con, làm chín bò trưởng thành để rớt sẵn thịt nướng và da bò.',
+                materials: [
+                    '64x Block xây dựng bất kỳ',
+                    '2x Máy phân phát (Dispenser)',
+                    '1x Xô Dung Nham (Lava Bucket)',
+                    '1x Nút bấm (Button) hoặc Cần gạt (Lever)',
+                    '4x Phễu (Hopper) & 2x Rương',
+                    '4x Phiến đá / Hàng rào',
+                    '2x Con bò trưởng thành + Lúa mì (Wheat)'
+                ],
+                tips: [
+                    'Bò con chỉ cao 0.7 block nên sẽ chui lọt khe dưới phiến đá, an toàn tuyệt đối khi dung nham xả ra phía trên.',
+                    'Bấm nút Dung nham 2 lần thật nhanh (bật rồi tắt ngay) để thiêu chết bò lớn mà không làm cháy vật phẩm rơi ra.',
+                    'Dùng Lúa mì cho đàn bò trên đỉnh ăn để sinh sản liên tục.'
+                ],
+                specs: 'Kích thước: Nhỏ gọn • Cung cấp thực phẩm hồi nhiều đói nhất đầu game.'
+            },
+            {
+                id: 'cobblestone-tnt-generator',
+                title: 'Máy Tạo Đá Cuội Tự Động (Cobblestone Generator)',
+                category: 'redstone',
+                difficulty: 'medium',
+                edition: 'both',
+                version: '1.20 - 1.21+',
+                rate: 'Sản lượng đá ổn định liên tục',
+                author: 'Triloms',
+                theme: 'cobble',
+                youtubeId: 'DIikVU5OvmM',
+                chapters: [
+                    { time: 0, label: '0:00 Giới thiệu hệ thống tạo đá' },
+                    { time: 55, label: '0:55 Đặt nguồn nước & Dung nham' },
+                    { time: 125, label: '2:05 Lắp dãy Piston đẩy khối' },
+                    { time: 180, label: '3:00 Hoàn thiện & Kiểm tra' }
+                ],
+                summary: 'Kết hợp nước, dung nham và Piston đẩy khối đá ra băng chuyền. Phù hợp để lấy đá xây công trình lớn hoặc nung đá trơn.',
+                materials: [
+                    '128x Khối chịu lửa (Đá cuội / Deepslate)',
+                    '12x Piston thường',
+                    '2x Xô Nước & 2x Xô Dung Nham',
+                    '16x Bột đá đỏ (Redstone Dust) & Bộ lặp (Repeater)',
+                    '8x Phễu (Hopper) & 4x Rương',
+                    '1x Cần gạt (Lever) điều khiển'
+                ],
+                tips: [
+                    'Tạo nguồn nước chảy ngập vào bậc thang (Waterlogged Stairs) để nước không bị dung nham biến thành Đá cuội.',
+                    'Đừng dùng gỗ hoặc len để xây khung máy vì dung nham sẽ thiêu rụi toàn bộ.',
+                    'Luôn tắt cần gạt trước khi thoát game hoặc đi xa khỏi chunk để tránh kẹt Piston.'
+                ],
+                specs: 'Mở rộng: Có thể gắn thêm hệ thống phá đá tự động để thu gom vào rương.'
+            },
+            {
+                id: 'bee-honey-farm',
+                title: 'Máy Farm Mật Ong & Sáp Ong Tự Động (Bee Farm)',
+                category: 'crop',
+                difficulty: 'easy',
+                edition: 'both',
+                version: '1.20 - 1.21+',
+                rate: 'Chai Mật & Sáp Ong tự động',
+                author: 'MineLand',
+                theme: 'bee',
+                youtubeId: '89t9Fh_mhp0',
+                chapters: [
+                    { time: 0, label: '0:00 Cơ chế Comparator đo mức mật' },
+                    { time: 35, label: '0:35 Đặt Tổ ong, Hoa & Dispenser' },
+                    { time: 85, label: '1:25 Đấu dây Redstone phía sau' },
+                    { time: 115, label: '1:55 Bọc kính & Dẫn ong vào' }
+                ],
+                summary: 'Sử dụng Comparator đọc tín hiệu mức mật cấp 5 trong tổ ong để tự động kích hoạt Dispenser cắt sáp hoặc hứng chai mật.',
+                materials: [
+                    '4x Tổ ong (Beehive) & 12x Con ong',
+                    '4x Máy phân phát (Dispenser)',
+                    '4x Bộ so sánh đá đỏ (Comparator)',
+                    '20x Bột đá đỏ (Redstone Dust)',
+                    '4x Bông hoa bất kỳ',
+                    '4x Phễu (Hopper) & 2x Rương',
+                    '36x Kéo cắt (Shears) hoặc Chai thủy tinh (Glass Bottle)',
+                    '32x Kính & Khối xây dựng'
+                ],
+                tips: [
+                    'Nếu thu hoạch Chai Mật Ong: hãy lấp đầy 9 ô trong Dispenser bằng Chai Thủy Tinh rỗng để chai đầy được đẩy xuống Phễu.',
+                    'Xây kín phòng kính xung quanh tổ ong để ong không bay lạc hay bị quái tấn công.',
+                    'Sáp ong dùng để phủ sáp khối Đồng chống oxy hóa cực đẹp khi trang trí.'
+                ],
+                specs: 'Kích thước: Siêu nhỏ gọn, có thể giấu ngay trong tường nhà hoặc trang trại.'
+            },
+            {
+                id: 'raid-totem-emerald-farm',
+                title: 'Máy Farm Raid & Bình Điềm Gở (Totem & Emerald)',
+                category: 'mob',
+                difficulty: 'hard',
+                edition: 'both',
+                version: '1.21+ (Ominous Bottle)',
+                rate: 'Totem Bất Tử & Emerald dồi dào',
+                author: 'BlazedMC',
+                theme: 'raid',
+                youtubeId: '1uPNABy7yAo',
+                chapters: [
+                    { time: 0, label: '0:00 Cơ chế Bình Điềm Gở 1.21' },
+                    { time: 95, label: '1:35 Chuẩn bị & Chọn vị trí' },
+                    { time: 210, label: '3:30 Xây khung & Buồng xử lý' },
+                    { time: 310, label: '5:10 Vận hành & Thu hoạch' }
+                ],
+                summary: 'Cập nhật cơ chế 1.21 sử dụng Bình Điềm Gở (Ominous Bottle). Cung cấp Totem of Undying, Emerald và nhiều vật phẩm giá trị.',
+                materials: [
+                    '256x Khối xây dựng & 16x Giường ngủ',
+                    '2x Dân làng (nhốt an toàn trong buồng kính)',
+                    'Bình Điềm Gở (Ominous Bottle) để kích hoạt Raid',
+                    '16x Phễu (Hopper) & 8x Rương lớn',
+                    '1x Xô Dung Nham hoặc cơ chế tiêu diệt Illager',
+                    '64x Kính & Phiến đá chống spawn sai vị trí'
+                ],
+                tips: [
+                    'Trong bản 1.21, hiệu ứng Bad Omen không còn tự nhận khi giết đội trưởng, bạn cần uống Ominous Bottle để kích hoạt Raid.',
+                    'Xây cách xa bất kỳ ngôi làng nào ít nhất 150 block để tâm Raid tập trung chính xác vào dân làng trong máy.',
+                    'Đứng cách sàn spawn của Vex ít nhất 16 block hoặc dùng thuyền nhốt Evoker để không bị Vex bay xuyên tường tấn công.'
+                ],
+                specs: 'Phiên bản: Chuẩn 1.21+ • Yêu cầu: Trang bị giáp tốt khi xây.'
+            },
+            {
+                id: 'kelp-fuel-furnace-farm',
+                title: 'Máy Farm Tảo Bẹ & Lò Nung Nhiên Liệu Vô Hạn',
+                category: 'redstone',
+                difficulty: 'medium',
+                edition: 'both',
+                version: '1.20 - 1.21+',
+                rate: 'Tảo Khô & XP tích lũy',
+                author: 'BrianCraft',
+                theme: 'kelp',
+                youtubeId: 'Pof9pJBBnCA',
+                chapters: [
+                    { time: 0, label: '0:00 Giới thiệu bể tảo & Lò nung' },
+                    { time: 50, label: '0:50 Xây bể nước & Đặt tảo' },
+                    { time: 115, label: '1:55 Lắp Piston & Observer thu hoạch' },
+                    { time: 165, label: '2:45 Kết nối Phễu vào Lò nung' }
+                ],
+                summary: 'Tự động thu hoạch tảo bẹ, đưa thẳng vào lò nung để làm nhiên liệu đốt vô tận và tích trữ điểm kinh nghiệm XP.',
+                materials: [
+                    '16x Tảo bẹ (Kelp) & 16x Cát/Đất dưới đáy bể',
+                    '16x Piston thường & 16x Khối quan sát (Observer)',
+                    '16x Bột đá đỏ & 64x Kính làm bể nước',
+                    '4x Lò nung thường (Furnace) & 12x Phễu (Hopper)',
+                    '4x Rương & 1x Cần gạt (Lever) khóa phễu XP'
+                ],
+                tips: [
+                    'Mỗi ô nước trong bể trồng tảo phải là nguồn nước tĩnh (Water Source), hãy trồng tảo từ đáy lên để biến nước chảy thành nước tĩnh.',
+                    'Dùng 9 Tảo khô chế tạo thành 1 Khối Tảo Khô (Dried Kelp Block) có thể nung được nhiều vật phẩm hơn.',
+                    'Gạt cần gạt khóa phễu dưới lò nung và tự tay lấy đồ chín ra để nhận toàn bộ XP tích lũy!'
+                ],
+                specs: 'Công dụng kép: Vừa cung cấp nhiên liệu đốt, vừa là nơi lưu trữ XP.'
+            },
+            {
+                id: 'creeper-gunpowder-farm',
+                title: 'Máy Farm Creeper Chuyên Dụng (Thuốc Súng Vô Hạn)',
+                category: 'mob',
+                difficulty: 'medium',
+                edition: 'both',
+                version: '1.20 - 1.21+',
+                rate: 'Thuốc súng cao (Làm pháo hoa & TNT)',
+                author: 'RealJayden',
+                theme: 'creeper',
+                youtubeId: '_so28QfLHtI',
+                chapters: [
+                    { time: 0, label: '0:00 Giới thiệu & Tỉ lệ spawn' },
+                    { time: 75, label: '1:15 Xây buồng xử lý & Hố rơi' },
+                    { time: 185, label: '3:05 Bố trí Trapdoor & Chống quái khác' },
+                    { time: 265, label: '4:25 Hoàn thiện & AFK thu đồ' }
+                ],
+                summary: 'Thiết kế tối ưu cho việc thu thập Thuốc súng (Gunpowder) để chế tạo pháo hoa bay Elytra và thuốc nổ TNT.',
+                materials: [
+                    '320x Block xây dựng & 128x Phiến đá (Slab)',
+                    '96x Cửa sập (Trapdoor) chặn quái cao ≥ 2 block',
+                    '6x Xô Nước & 8x Phễu (Hopper)',
+                    '4x Rương lớn & 20x Đuốc chống spawn ngoài',
+                    '1x Cần gạt / Cơ chế tiêu diệt ở đáy hố'
+                ],
+                tips: [
+                    'Creeper chỉ cao 1.7 block nên đặt cửa sập trên trần cách sàn 1.8 block sẽ chặn đứng Zombie và Skeleton.',
+                    'Xây trên vùng biển cao để tăng tốc độ sinh quái tối đa.',
+                    'Dùng thuốc súng kết hợp giấy tạo Pháo hoa để bay Elytra đường dài.'
+                ],
+                specs: 'Ưu tiên: Thuốc súng số lượng lớn cho người chơi có Elytra.'
+            }
+        ];
+
+        // 2. APPLICATION STATE & LOCAL STORAGE
+        const STORAGE_KEYS = {
+            CUSTOM_FARMS: 'mc_farm_hub_custom_farms_v1',
+            SAVED_IDS: 'mc_farm_hub_saved_ids_v1',
+            CHECKLISTS: 'mc_farm_hub_checklists_v1'
+        };
+
+        let state = {
+            farms: [],
+            savedIds: [],
+            checklists: {},
+            activeModalFarmId: null,
+            miniPlayerFarmId: null,
+            currentVideoStart: 0,
+            filters: {
+                search: '',
+                category: 'all',
+                difficulty: 'all',
+                edition: 'all',
+                onlySaved: false
+            }
+        };
+
+        function initApp() {
+            try {
+                const rawSaved = localStorage.getItem(STORAGE_KEYS.SAVED_IDS);
+                if (rawSaved) {
+                    const parsed = JSON.parse(rawSaved);
+                    if (Array.isArray(parsed)) state.savedIds = parsed;
+                }
+            } catch (e) {
+                state.savedIds = [];
+            }
+
+            try {
+                const rawChecks = localStorage.getItem(STORAGE_KEYS.CHECKLISTS);
+                if (rawChecks) {
+                    const parsed = JSON.parse(rawChecks);
+                    if (parsed && typeof parsed === 'object') state.checklists = parsed;
+                }
+            } catch (e) {
+                state.checklists = {};
+            }
+
+            let customFarms = [];
+            try {
+                const rawCustom = localStorage.getItem(STORAGE_KEYS.CUSTOM_FARMS);
+                if (rawCustom) {
+                    const parsed = JSON.parse(rawCustom);
+                    if (Array.isArray(parsed)) customFarms = parsed;
+                }
+            } catch (e) {
+                customFarms = [];
+            }
+
+            state.farms = [...customFarms, ...DEFAULT_FARMS];
+            updateStatsUI();
+            renderFarms();
+        }
+
+        // 3. YOUTUBE THUMBNAIL RENDERER WITH FALLBACK
+        function buildThumbnailHTML(title, youtubeId = '') {
+            const safeTitle = escapeHTML(title);
+            const fallbackSrc = `https://placehold.co/640x360/131822/34d399?text=${encodeURIComponent(title.slice(0, 28))}`;
+            const ytThumbUrl = youtubeId
+                ? `https://i.ytimg.com/vi/${encodeURIComponent(youtubeId)}/hqdefault.jpg`
+                : fallbackSrc;
+
+            return `
+                <div class="relative h-44 w-full overflow-hidden bg-obsidian border-b border-gray-800/80">
+                    <img
+                        src="${ytThumbUrl}"
+                        alt="${safeTitle}"
+                        loading="lazy"
+                        onerror="this.onerror=null;this.src='${fallbackSrc}';"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-black/20 pointer-events-none"></div>
+                    <div class="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/75 border border-white/10 text-[11px] font-semibold text-white backdrop-blur-sm">
+                        <i class="fa-solid fa-play text-emerald-400 text-[10px]"></i>
+                        <span>Xem video</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 4. YOUTUBE EMBED PLAYER HELPER
+        function buildYouTubeEmbedHTML(youtubeId, title, startSeconds = 0, autoplay = false) {
+            const params = new URLSearchParams({
+                rel: '0',
+                modestbranding: '1',
+                playsinline: '1',
+                enablejsapi: '1'
+            });
+            if (startSeconds > 0) params.set('start', String(startSeconds));
+            if (autoplay) params.set('autoplay', '1');
+
+            const safeId = escapeHTML(youtubeId);
+            const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(youtubeId)}${startSeconds > 0 ? `&t=${startSeconds}s` : ''}`;
+
+            return `
+                <div class="relative w-full h-full bg-black group">
+                    <iframe
+                        id="active-yt-iframe"
+                        class="w-full h-full"
+                        src="https://www.youtube-nocookie.com/embed/${safeId}?${params.toString()}"
+                        title="${escapeHTML(title)}"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                    </iframe>
+                    <div class="absolute bottom-2.5 right-2.5 flex items-center gap-1.5 opacity-90 hover:opacity-100 transition">
+                        <a href="${watchUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-black/80 hover:bg-red-600 text-[11px] font-semibold text-white border border-white/15 backdrop-blur-sm transition">
+                            <i class="fa-brands fa-youtube mr-1"></i>Mở trên YouTube
+                        </a>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 5. FILTERING, SEARCH & BADGE HELPERS
+        const CATEGORY_LABELS = {
+            resource: 'Tài nguyên & Sắt',
+            xp: 'Farm XP',
+            crop: 'Nông trại & Chăn nuôi',
+            mob: 'Quái vật & Raid',
+            nether: 'Nether & End',
+            redstone: 'Redstone & Lò nung'
+        };
+
+        const DIFFICULTY_META = {
+            easy: { label: 'Dễ', cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' },
+            medium: { label: 'Trung bình', cls: 'bg-amber-500/15 text-amber-300 border-amber-500/30' },
+            hard: { label: 'Nâng cao', cls: 'bg-rose-500/15 text-rose-300 border-rose-500/30' }
+        };
+
+        const EDITION_LABELS = {
+            both: 'Java & Bedrock',
+            java: 'Java',
+            bedrock: 'Bedrock'
+        };
+
+        function getFilteredFarms() {
+            const q = state.filters.search.trim().toLowerCase();
+
+            return state.farms.filter(farm => {
+                if (state.filters.onlySaved && !state.savedIds.includes(farm.id)) {
+                    return false;
+                }
+                if (state.filters.category !== 'all' && farm.category !== state.filters.category) {
+                    return false;
+                }
+                if (state.filters.difficulty !== 'all' && farm.difficulty !== state.filters.difficulty) {
+                    return false;
+                }
+                if (state.filters.edition !== 'all' && farm.edition !== state.filters.edition) {
+                    return false;
+                }
+                if (q) {
+                    const haystack = [
+                        farm.title,
+                        farm.summary,
+                        farm.author,
+                        farm.version,
+                        farm.rate,
+                        CATEGORY_LABELS[farm.category] || '',
+                        ...(farm.materials || [])
+                    ].join(' ').toLowerCase();
+                    if (!haystack.includes(q)) return false;
+                }
+                return true;
+            });
+        }
+
+        function setCategory(cat) {
+            state.filters.category = cat;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                const active = btn.dataset.cat === cat;
+                btn.className = active
+                    ? 'cat-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 text-gray-950 whitespace-nowrap transition'
+                    : 'cat-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-obsidian/70 hover:bg-cardhover text-gray-300 border border-gray-800 whitespace-nowrap transition';
+            });
+            renderFarms();
+        }
+
+        function setDifficulty(diff) {
+            state.filters.difficulty = diff;
+            document.querySelectorAll('.diff-btn').forEach(btn => {
+                const active = btn.dataset.diff === diff;
+                btn.className = active
+                    ? 'diff-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                    : 'diff-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-obsidian text-gray-300 border border-gray-800 hover:border-gray-700';
+            });
+            renderFarms();
+        }
+
+        function setEdition(ed) {
+            state.filters.edition = ed;
+            document.querySelectorAll('.ed-btn').forEach(btn => {
+                const active = btn.dataset.ed === ed;
+                btn.className = active
+                    ? 'ed-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/40'
+                    : 'ed-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-obsidian text-gray-300 border border-gray-800 hover:border-gray-700';
+            });
+            renderFarms();
+        }
+
+        function handleSearch(val) {
+            state.filters.search = val;
+            const clearBtn = document.getElementById('clear-search-btn');
+            clearBtn.classList.toggle('hidden', !val.trim());
+            renderFarms();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('search-input');
+            input.value = '';
+            handleSearch('');
+            input.focus();
+        }
+
+        function quickSearch(term) {
+            const input = document.getElementById('search-input');
+            input.value = term;
+            handleSearch(term);
+        }
+
+        function toggleSavedFilter() {
+            state.filters.onlySaved = !state.filters.onlySaved;
+            const btn = document.getElementById('btn-saved-filter');
+            if (state.filters.onlySaved) {
+                btn.classList.add('ring-2', 'ring-amber-400/60', 'border-amber-500/50');
+            } else {
+                btn.classList.remove('ring-2', 'ring-amber-400/60', 'border-amber-500/50');
+            }
+            renderFarms();
+        }
+
+        function resetAllFilters() {
+            state.filters = {
+                search: '',
+                category: 'all',
+                difficulty: 'all',
+                edition: 'all',
+                onlySaved: false
+            };
+            const searchInput = document.getElementById('search-input');
+            if (searchInput) searchInput.value = '';
+            document.getElementById('clear-search-btn')?.classList.add('hidden');
+            document.getElementById('btn-saved-filter')?.classList.remove('ring-2', 'ring-amber-400/60', 'border-amber-500/50');
+            setCategory('all');
+            setDifficulty('all');
+            setEdition('all');
+            renderFarms();
+        }
+
+        // 6. RENDER FARMS GRID & STATS
+        function renderFarms() {
+            const grid = document.getElementById('farms-grid');
+            const emptyState = document.getElementById('empty-state');
+            const countLabel = document.getElementById('results-count');
+            const filtered = getFilteredFarms();
+
+            countLabel.textContent = `Hiển thị ${filtered.length} / ${state.farms.length} máy farm`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            let html = '';
+            filtered.forEach((farm, index) => {
+                const isSaved = state.savedIds.includes(farm.id);
+                const diffMeta = DIFFICULTY_META[farm.difficulty] || DIFFICULTY_META.easy;
+                const catLabel = CATEGORY_LABELS[farm.category] || 'Máy farm';
+                const edLabel = EDITION_LABELS[farm.edition] || 'Java & Bedrock';
+
+                const checkedArr = state.checklists[farm.id] || [];
+                const totalMats = (farm.materials || []).length;
+                const checkedCount = checkedArr.filter(Boolean).length;
+
+                html += `
+                    <article onclick="openDetailModal('${farm.id}')" class="group bg-cardbg hover:bg-cardhover border border-gray-800 hover:border-emerald-500/50 rounded-2xl overflow-hidden flex flex-col cursor-pointer transition-all duration-200 shadow-md hover:shadow-xl">
+                        ${buildThumbnailHTML(farm.title, farm.youtubeId)}
+
+                        <div class="p-4 flex-1 flex flex-col justify-between space-y-4">
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">${escapeHTML(catLabel)}</span>
+                                    <button type="button" onclick="event.stopPropagation(); toggleBookmark('${farm.id}')" class="text-gray-400 hover:text-amber-400 p-1 transition" title="Lưu máy farm">
+                                        <i class="${isSaved ? 'fa-solid text-amber-400' : 'fa-regular'} fa-bookmark"></i>
+                                    </button>
+                                </div>
+
+                                <h3 class="font-bold text-white text-base leading-snug group-hover:text-emerald-300 transition line-clamp-2">${escapeHTML(farm.title)}</h3>
+                                <p class="text-xs text-gray-400 line-clamp-2 leading-relaxed">${escapeHTML(farm.summary)}</p>
+                            </div>
+
+                            <div class="space-y-2.5 pt-2 border-t border-gray-800/80">
+                                <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                                    <span class="px-2 py-0.5 rounded-md border ${diffMeta.cls}">${diffMeta.label}</span>
+                                    <span class="px-2 py-0.5 rounded-md bg-obsidian text-gray-300 border border-gray-800">${escapeHTML(edLabel)}</span>
+                                    <span class="px-2 py-0.5 rounded-md bg-obsidian text-gray-400 border border-gray-800 font-mono">${escapeHTML(farm.version || '1.21+')}</span>
+                                </div>
+
+                                <div class="flex items-center justify-between text-xs text-gray-400">
+                                    <span class="truncate"><i class="fa-solid fa-bolt text-emerald-400 mr-1"></i>${escapeHTML(farm.rate || 'Hiệu quả cao')}</span>
+                                    ${totalMats > 0 ? `<span class="font-mono text-[11px] text-sky-300 shrink-0 ml-2">${checkedCount}/${totalMats} đồ</span>` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+
+                // Native Sponsored Card Slot #2 after 6th card
+                if (index === 5 && filtered.length > 6) {
+                    html += `
+                        <div class="bg-gradient-to-br from-[#151c2b] via-cardbg to-[#101918] border border-dashed border-amber-500/35 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase bg-amber-500/15 text-amber-300 border border-amber-500/30">Tài trợ #2</span>
+                                    <span class="text-[11px] font-mono text-gray-500">Native Ad Slot</span>
+                                </div>
+                                <h3 class="font-bold text-white text-base">Vị trí quảng cáo xen kẽ lưới máy farm</h3>
+                                <p class="text-xs text-gray-400 leading-relaxed">
+                                    Phù hợp đặt banner đối tác, server Minecraft Việt Nam hoặc mã quảng cáo hiển thị tự nhiên giữa danh sách.
+                                </p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-obsidian/80 border border-gray-800 text-xs text-emerald-300 font-mono">
+                                make by:_SaKi_ • Ad Ready
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            grid.innerHTML = html;
+        }
+
+        function updateStatsUI() {
+            document.getElementById('stat-total-farms').textContent = state.farms.length;
+            document.getElementById('stat-saved-farms').textContent = state.savedIds.length;
+            document.getElementById('saved-count-badge').textContent = state.savedIds.length;
+
+            let totalChecked = 0;
+            Object.values(state.checklists).forEach(arr => {
+                if (Array.isArray(arr)) {
+                    totalChecked += arr.filter(Boolean).length;
+                }
+            });
+            document.getElementById('stat-total-materials').textContent = totalChecked;
+        }
+
+        function toggleBookmark(farmId) {
+            if (!farmId) return;
+            const idx = state.savedIds.indexOf(farmId);
+            if (idx >= 0) {
+                state.savedIds.splice(idx, 1);
+                showToast('Đã bỏ lưu máy farm');
+            } else {
+                state.savedIds.push(farmId);
+                showToast('Đã lưu máy farm vào danh sách yêu thích');
+            }
+            try {
+                localStorage.setItem(STORAGE_KEYS.SAVED_IDS, JSON.stringify(state.savedIds));
+            } catch (e) {}
+            updateStatsUI();
+            renderFarms();
+            if (state.activeModalFarmId === farmId) {
+                syncModalBookmarkButton(farmId);
+            }
+        }
+
+        function syncModalBookmarkButton(farmId) {
+            const btn = document.getElementById('modal-bookmark-btn');
+            if (!btn) return;
+            const isSaved = state.savedIds.includes(farmId);
+            btn.innerHTML = isSaved
+                ? '<i class="fa-solid fa-bookmark text-amber-400"></i><span>Đã lưu</span>'
+                : '<i class="fa-regular fa-bookmark"></i><span>Lưu</span>';
+        }
+
+        // 7. DETAIL MODAL, CHAPTERS & CHECKLIST
+        function openDetailModal(farmId) {
+            const farm = state.farms.find(f => f.id === farmId);
+            if (!farm) return;
+
+            state.activeModalFarmId = farmId;
+            state.currentVideoStart = 0;
+
+            document.getElementById('modal-title').textContent = farm.title;
+            document.getElementById('modal-category-badge').textContent = CATEGORY_LABELS[farm.category] || 'Máy farm';
+            document.getElementById('modal-rate').textContent = farm.rate || 'Hiệu quả cao';
+            document.getElementById('modal-version').textContent = farm.version || '1.21+';
+            const diffLabel = DIFFICULTY_META[farm.difficulty]?.label || 'Dễ';
+            const edLabel = EDITION_LABELS[farm.edition] || 'Java & Bedrock';
+            document.getElementById('modal-meta-tags').textContent = `${diffLabel} • ${edLabel}`;
+            document.getElementById('modal-author').textContent = farm.author || 'Cộng đồng MC';
+            document.getElementById('modal-summary').textContent = farm.summary || '';
+            document.getElementById('modal-specs').textContent = farm.specs || 'Tương thích survival tiêu chuẩn.';
+
+            syncModalBookmarkButton(farmId);
+
+            // Render video embed
+            document.getElementById('modal-video-container').innerHTML = buildYouTubeEmbedHTML(
+                farm.youtubeId,
+                farm.title,
+                0,
+                true
+            );
+
+            // Render chapters
+            const chaptersBar = document.getElementById('modal-chapters-bar');
+            const chapters = farm.chapters && farm.chapters.length > 0
+                ? farm.chapters
+                : [{ time: 0, label: '0:00 Bắt đầu video hướng dẫn' }];
+
+            chaptersBar.innerHTML = chapters.map((ch, i) => `
+                <button type="button" onclick="seekVideoTo(${ch.time})" class="px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition ${i === 0 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-obsidian hover:bg-cardhover text-gray-300 border border-gray-800'}">
+                    ${escapeHTML(ch.label)}
+                </button>
+            `).join('');
+
+            // Render checklist
+            renderChecklist(farm);
+
+            // Render tips
+            const tipsList = document.getElementById('modal-tips-list');
+            const tips = farm.tips && farm.tips.length > 0
+                ? farm.tips
+                : ['Kiểm tra kỹ hướng đặt block và nguồn nước trước khi bật máy.'];
+            tipsList.innerHTML = tips.map(tip => `<li>${escapeHTML(tip)}</li>`).join('');
+
+            document.getElementById('detail-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function seekVideoTo(seconds) {
+            const farm = state.farms.find(f => f.id === state.activeModalFarmId);
+            if (!farm) return;
+            state.currentVideoStart = seconds;
+            document.getElementById('modal-video-container').innerHTML = buildYouTubeEmbedHTML(
+                farm.youtubeId,
+                farm.title,
+                seconds,
+                true
+            );
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detail-modal').classList.add('hidden');
+            document.getElementById('modal-video-container').innerHTML = '';
+            state.activeModalFarmId = null;
+            if (document.getElementById('add-farm-modal').classList.contains('hidden')) {
+                document.body.style.overflow = '';
+            }
+        }
+
+        function handleModalBackdropClick(e) {
+            if (e.target.id === 'detail-modal') {
+                closeDetailModal();
+            }
+        }
+
+        function renderChecklist(farm) {
+            const listEl = document.getElementById('modal-materials-list');
+            const materials = farm.materials || [];
+            if (!Array.isArray(state.checklists[farm.id])) {
+                state.checklists[farm.id] = new Array(materials.length).fill(false);
+            }
+            const checkedArr = state.checklists[farm.id];
+
+            if (materials.length === 0) {
+                listEl.innerHTML = '<p class="text-xs text-gray-400">Chưa có danh sách nguyên liệu chi tiết cho máy farm này.</p>';
+                updateChecklistProgress(0, 0);
+                return;
+            }
+
+            listEl.innerHTML = materials.map((item, idx) => {
+                const checked = Boolean(checkedArr[idx]);
+                return `
+                    <label onclick="toggleMaterialCheck('${farm.id}', ${idx})" class="flex items-center gap-3 p-2.5 rounded-xl border cursor-pointer transition ${checked ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-200 line-through opacity-80' : 'bg-cardbg/70 hover:bg-cardhover border-gray-800 text-gray-200'}">
+                        <input type="checkbox" ${checked ? 'checked' : ''} class="w-4 h-4 accent-emerald-500 rounded pointer-events-none">
+                        <span class="text-xs sm:text-sm">${escapeHTML(item)}</span>
+                    </label>
+                `;
+            }).join('');
+
+            const checkedCount = checkedArr.filter(Boolean).length;
+            updateChecklistProgress(checkedCount, materials.length);
+        }
+
+        function toggleMaterialCheck(farmId, idx) {
+            const farm = state.farms.find(f => f.id === farmId);
+            if (!farm) return;
+            const total = (farm.materials || []).length;
+            if (!Array.isArray(state.checklists[farmId])) {
+                state.checklists[farmId] = new Array(total).fill(false);
+            }
+            state.checklists[farmId][idx] = !state.checklists[farmId][idx];
+            try {
+                localStorage.setItem(STORAGE_KEYS.CHECKLISTS, JSON.stringify(state.checklists));
+            } catch (e) {}
+            renderChecklist(farm);
+            updateStatsUI();
+            renderFarms();
+        }
+
+        function resetChecklistForActiveFarm() {
+            const farm = state.farms.find(f => f.id === state.activeModalFarmId);
+            if (!farm) return;
+            state.checklists[farm.id] = new Array((farm.materials || []).length).fill(false);
+            try {
+                localStorage.setItem(STORAGE_KEYS.CHECKLISTS, JSON.stringify(state.checklists));
+            } catch (e) {}
+            renderChecklist(farm);
+            updateStatsUI();
+            renderFarms();
+        }
+
+        function updateChecklistProgress(checked, total) {
+            const pct = total > 0 ? Math.round((checked / total) * 100) : 0;
+            document.getElementById('checklist-progress-text').textContent = `${checked} / ${total} món đã chuẩn bị (${pct}%)`;
+            document.getElementById('checklist-progress-bar').style.width = `${pct}%`;
+        }
+
+        // 8. MINI PLAYER
+        function minimizeToMiniPlayer() {
+            const farm = state.farms.find(f => f.id === state.activeModalFarmId);
+            if (!farm) return;
+            state.miniPlayerFarmId = farm.id;
+            document.getElementById('mini-player-title').textContent = farm.title;
+            document.getElementById('mini-player-video').innerHTML = buildYouTubeEmbedHTML(
+                farm.youtubeId,
+                farm.title,
+                state.currentVideoStart || 0,
+                true
+            );
+            document.getElementById('mini-player').classList.remove('hidden');
+            closeDetailModal();
+        }
+
+        function restoreFromMiniPlayer() {
+            const id = state.miniPlayerFarmId;
+            if (!id) return;
+            closeMiniPlayer();
+            openDetailModal(id);
+        }
+
+        function closeMiniPlayer() {
+            state.miniPlayerFarmId = null;
+            document.getElementById('mini-player').classList.add('hidden');
+            document.getElementById('mini-player-video').innerHTML = '';
+        }
+
+        // 9. ADD CUSTOM FARM MODAL & YOUTUBE URL PARSER
+        function openAddFarmModal() {
+            document.getElementById('add-farm-error').classList.add('hidden');
+            document.getElementById('add-farm-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAddFarmModal() {
+            document.getElementById('add-farm-modal').classList.add('hidden');
+            if (document.getElementById('detail-modal').classList.contains('hidden')) {
+                document.body.style.overflow = '';
+            }
+        }
+
+        function handleAddModalBackdropClick(e) {
+            if (e.target.id === 'add-farm-modal') {
+                closeAddFarmModal();
+            }
+        }
+
+        function extractYouTubeId(urlOrId) {
+            const str = (urlOrId || '').trim();
+            if (/^[a-zA-Z0-9_-]{11}$/.test(str)) return str;
+            const patterns = [
+                /(?:youtube\.com\/watch\?v=|youtube\.com\/watch\?.+&v=)([a-zA-Z0-9_-]{11})/,
+                /youtu\.be\/([a-zA-Z0-9_-]{11})/,
+                /youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/,
+                /youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/
+            ];
+            for (const rx of patterns) {
+                const m = str.match(rx);
+                if (m && m[1]) return m[1];
+            }
+            return null;
+        }
+
+        function submitNewFarm(e) {
+            e.preventDefault();
+            const errorEl = document.getElementById('add-farm-error');
+            errorEl.classList.add('hidden');
+
+            const title = document.getElementById('new-farm-title').value.trim();
+            const category = document.getElementById('new-farm-category').value;
+            const difficulty = document.getElementById('new-farm-difficulty').value;
+            const edition = document.getElementById('new-farm-edition').value;
+            const ytRaw = document.getElementById('new-farm-youtube').value.trim();
+            const rate = document.getElementById('new-farm-rate').value.trim() || 'Hiệu quả tốt';
+            const version = document.getElementById('new-farm-version').value.trim() || '1.21+';
+            const author = document.getElementById('new-farm-author').value.trim() || '_SaKi_';
+            const summary = document.getElementById('new-farm-summary').value.trim() || 'Máy farm do người dùng đóng góp trên MC Farm Hub.';
+            const materialsRaw = document.getElementById('new-farm-materials').value;
+
+            const youtubeId = extractYouTubeId(ytRaw);
+            if (!youtubeId) {
+                errorEl.textContent = 'Link YouTube không hợp lệ. Vui lòng dán link dạng youtube.com/watch?v=..., youtu.be/... hoặc youtube.com/shorts/...';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            const materials = materialsRaw
+                .split('\n')
+                .map(line => line.trim())
+                .filter(Boolean);
+
+            const newFarm = {
+                id: 'custom-' + Date.now(),
+                title,
+                category,
+                difficulty,
+                edition,
+                version,
+                rate,
+                author,
+                theme: category,
+                youtubeId,
+                chapters: [{ time: 0, label: '0:00 Bắt đầu hướng dẫn' }],
+                summary,
+                materials: materials.length > 0 ? materials : ['Block xây dựng cơ bản', 'Phễu & Rương thu đồ'],
+                tips: ['Xem kỹ hướng đặt block và cơ chế hoạt động trong video trước khi xây.'],
+                specs: `Bản: ${EDITION_LABELS[edition] || 'Java & Bedrock'} • Phiên bản: ${version}`
+            };
+
+            let customFarms = [];
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.CUSTOM_FARMS);
+                if (raw) customFarms = JSON.parse(raw) || [];
+            } catch (err) {
+                customFarms = [];
+            }
+            customFarms.unshift(newFarm);
+            try {
+                localStorage.setItem(STORAGE_KEYS.CUSTOM_FARMS, JSON.stringify(customFarms));
+            } catch (err) {}
+
+            state.farms = [...customFarms, ...DEFAULT_FARMS];
+            closeAddFarmModal();
+            e.target.reset();
+            updateStatsUI();
+            renderFarms();
+            showToast('Đã thêm máy farm mới vào danh sách!');
+        }
+
+        // 10. UTILITIES
+        function escapeHTML(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-message');
+            text.textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 2400);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (!document.getElementById('add-farm-modal').classList.contains('hidden')) {
+                    closeAddFarmModal();
+                } else if (!document.getElementById('detail-modal').classList.contains('hidden')) {
+                    closeDetailModal();
+                }
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
